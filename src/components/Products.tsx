@@ -4,6 +4,7 @@ import type { Product } from "./product"
 
 function Products() {
     const [products, setProducts] = useState<Product[]>([])
+    console.log("Products", products)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
     const [search, setSearch] = useState("")
