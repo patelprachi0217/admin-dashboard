@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import ProductDetails from "./ProductDetails"
 import type { Product } from "./product"
+import { PageHeader, SearchBox, ErrorNote, EmptyState, Stars } from "./ui"
 
 function Products() {
     const [products, setProducts] = useState<Product[]>([])
-    console.log("Products", products)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
     const [search, setSearch] = useState("")
@@ -36,7 +36,7 @@ function Products() {
     }, [])
 
     return (
-        <div className="p-6">
+        <div>
 
             {selectedProduct ? (
                 <ProductDetails
@@ -45,67 +45,63 @@ function Products() {
                 />
             ) : (
                 <>
-                    <h1 className="mb-6 text-3xl font-bold text-blue-700">
-                        Products
-                    </h1>
-
-                    {/* Search */}
-                    <input
-                        type="text"
-                        placeholder="Search products..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="mb-6 w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500 md:w-96"
-                    />
+                    <PageHeader title="Products" subtitle={`${filteredProducts.length} items in your catalogue`}>
+                        <SearchBox value={search} onChange={setSearch} placeholder="Search products..." />
+                    </PageHeader>
 
                     {/* Loading */}
                     {loading && (
-                        <p className="text-center text-blue-600">
-                            Loading products...
-                        </p>
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                            {Array.from({ length: 6 }).map((_, i) => <div key={i} className="animate-pulse rounded-xl bg-indigo-100 h-80" />)}
+                        </div>
                     )}
 
                     {/* Error */}
-                    {error && (
-                        <p className="text-center text-red-600">
-                            {error}
-                        </p>
-                    )}
+                    {error && <ErrorNote message={error} />}
 
                     {/* Product Cards */}
                     {!loading && !error && (
-                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
 
-                            {filteredProducts.map((product) => (
+                            {filteredProducts.map((product, i) => (
                                 <div
                                     key={product.id}
-                                    className="rounded-xl bg-white p-4 shadow"
+                                    className="rounded-2xl border border-indigo-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg group flex flex-col p-4"
+                                    style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}
                                 >
-                                    <img
-                                        src={product.thumbnail}
-                                        alt={product.title}
-                                        className="mb-3 h-40 w-full object-contain"
-                                    />
+                                    <div className="relative grid h-48 place-items-center overflow-hidden rounded-2xl bg-indigo-50">
+                                        <img
+                                            src={product.thumbnail}
+                                            alt={product.title}
+                                            className="h-40 w-full object-contain transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                        {product.discountPercentage > 0 && (
+                                            <span className="absolute left-3 top-3 rounded-full bg-red-400 px-2.5 py-1 text-[11px] font-extrabold text-white">
+                                                -{Math.round(product.discountPercentage)}%
+                                            </span>
+                                        )}
+                                    </div>
 
-                                    <h2 className="font-semibold text-gray-800">
-                                        {product.title}
-                                    </h2>
+                                    <div className="mt-4 flex items-start justify-between gap-3">
+                                        <div className="min-w-0">
+                                            <h2 className="truncate font-bold text-slate-900">{product.title}</h2>
+                                            <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                                                {product.category.replace(/-/g, " ")}
+                                            </p>
+                                        </div>
+                                        <Stars value={product.rating} />
+                                    </div>
 
-                                    <p className="text-sm text-gray-500">
-                                        {product.category}
-                                    </p>
-
-                                    <p className="mt-2 font-bold text-blue-700">
-                                        ₹{product.price}
-                                    </p>
-
-                                    <p className="text-sm text-gray-600">
-                                        Rating: {product.rating}
-                                    </p>
+                                    <div className="mt-4 flex items-end justify-between">
+                                        <p className="text-2xl font-extrabold tracking-tight text-slate-900">₹{product.price}</p>
+                                        <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${product.stock > 10 ? "bg-emerald-500/10 text-emerald-700" : "bg-amber-500/15 text-amber-700"}`}>
+                                            {product.stock > 10 ? "In stock" : `Only ${product.stock} left`}
+                                        </span>
+                                    </div>
 
                                     <button
                                         onClick={() => setSelectedProduct(product)}
-                                        className="mt-4 w-full rounded-lg bg-blue-600 px-4 py-2 text-white"
+                                        className="rounded-xl bg-indigo-600 font-bold text-white shadow transition hover:bg-indigo-700 disabled:opacity-60 mt-5 w-full px-4 py-2.5 text-sm"
                                     >
                                         View Details
                                     </button>
@@ -116,11 +112,7 @@ function Products() {
                     )}
 
                     {/* Empty State */}
-                    {!loading && !error && filteredProducts.length === 0 && (
-                        <p className="mt-8 text-center text-gray-500">
-                            No products found.
-                        </p>
-                    )}
+                    {!loading && !error && filteredProducts.length === 0 && <EmptyState text="No products found." />}
                 </>
             )}
 

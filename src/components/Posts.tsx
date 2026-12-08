@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { PageHeader, SearchBox, ErrorNote, EmptyState, IconHeart, IconEye } from "./ui"
 
 function Posts() {
 
@@ -32,47 +33,39 @@ function Posts() {
 
 
     return (
-        <div className="p-6">
-            <h1 className="text-3xl font-bold text-blue-700">
-                Posts
-            </h1>
-            <div className="mt-4">
-                <input
-                    type="text"
-                    placeholder="Search posts..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="mb-6 w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500 md:w-96"
-                />
-            </div>
-            {loading && (
-                <p className="text-center text-blue-600">
-                    Loading posts...
-                </p>
-            )}
-            {error &&
-                <p className="text-red-600">
-                    {error}
-                </p>
-            }
-            <div className="mt-8 space-y-4">
-                {!loading && !error && filteredPosts.map((post) => (
-                    <div key={post.id} className="rounded-lg bg-white p-6 shadow">
-                        <h2 className="text-lg font-semibold text-gray-800">
+        <div>
+            <PageHeader title="Posts" subtitle={`${filteredPosts.length} posts published`}>
+                <SearchBox value={search} onChange={setSearch} placeholder="Search posts..." />
+            </PageHeader>
+
+            {loading && <div className="grid gap-5 md:grid-cols-2">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="animate-pulse rounded-xl bg-indigo-100 h-48" />)}</div>}
+            {error && <ErrorNote message={error} />}
+
+            <div className="grid gap-5 md:grid-cols-2">
+                {!loading && !error && filteredPosts.map((post, i) => (
+                    <article key={post.id} className="rounded-2xl border border-indigo-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg flex flex-col p-6" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+                        {post.tags && (
+                            <div className="mb-3 flex flex-wrap gap-2">
+                                {post.tags.map((tag: string) => (
+                                    <span key={tag} className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-600">{tag}</span>
+                                ))}
+                            </div>
+                        )}
+                        <h2 className="text-lg font-extrabold capitalize leading-snug text-slate-900">
                             {post.title}
                         </h2>
-                        <p className="text-gray-600 mt-3">
+                        <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-slate-600">
                             {post.body}
                         </p>
-                    </div>
+                        <div className="mt-auto flex items-center gap-5 pt-5 text-xs font-semibold text-slate-500">
+                            <span className="inline-flex items-center gap-1.5"><IconHeart className="text-red-400" />{post.reactions?.likes ?? 0}</span>
+                            <span className="inline-flex items-center gap-1.5"><IconEye />{post.views ?? 0}</span>
+                        </div>
+                    </article>
                 ))}
-
-                {!loading && !error && filteredPosts.length === 0 && (
-                    <p className="rounded-lg text-center text-gray-500">
-                        No posts found.
-                    </p>
-                )}
             </div>
+
+            {!loading && !error && filteredPosts.length === 0 && <EmptyState text="No posts found." />}
         </div>
     )
 }

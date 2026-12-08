@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { PageHeader, SearchBox, ErrorNote, EmptyState } from "./ui"
 
 interface User {
     id: number
@@ -6,6 +7,7 @@ interface User {
     lastName: string
     email: string
     phone: string
+    image?: string
     company?: { name: string }
 }
 
@@ -47,51 +49,49 @@ function Users() {
     }, [])
 
     return (
-        <div className="p-6">
-            <h1 className="mb-6 text-3xl font-bold text-blue-700">Users</h1>
+        <div>
+            <PageHeader title="Users" subtitle={`${filteredUsers.length} people in your workspace`}>
+                <SearchBox value={search} onChange={setSearch} placeholder="Search by name or email..." />
+            </PageHeader>
 
-            <input
-                type="text"
-                placeholder="Search users by name or email..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="mb-6 w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500 md:w-96"
-            />
-
-            {loading && (<p className="text-center text-blue-600">Loading users...</p>)}
-            {error && (<p className="text-red-600">{error}</p>)}
+            {loading && <div className="space-y-3">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="animate-pulse rounded-xl bg-indigo-100 h-16" />)}</div>}
+            {error && <ErrorNote message={error} />}
 
             {!loading && !error && (
-                <div className="rounded-lg bg-white shadow">
-                    <table className="w-full text-left">
-                        <thead className="bg-gray-100">
-                            <tr>
-                                <th className="p-4">Name</th>
-                                <th className="p-4">Email</th>
-                                <th className="p-4">Phone</th>
-                                <th className="p-4">Company</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {filteredUsers.map((user) => (
-                                <tr key={user.id} className="border-t">
-                                    <td className="p-4">
-                                        {user.firstName} {user.lastName}
-                                    </td>
-                                    <td className="p-4">{user.email}</td>
-                                    <td className="p-4">{user.phone}</td>
-                                    <td className="p-4">{user.company?.name || "N/A"}</td>
+                <div className="rounded-2xl border border-indigo-100 bg-white shadow-sm overflow-hidden">
+                    <div className="overflow-x-auto">
+                        <table className="w-full min-w-[640px] text-left">
+                            <thead>
+                                <tr className="bg-indigo-50/70 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    <th className="px-6 py-4">Name</th>
+                                    <th className="px-6 py-4">Email</th>
+                                    <th className="px-6 py-4">Phone</th>
+                                    <th className="px-6 py-4">Company</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {filteredUsers.map((user) => (
+                                    <tr key={user.id} className="border-t border-indigo-600/5 transition hover:bg-indigo-50/50">
+                                        <td className="px-6 py-3.5">
+                                            <div className="flex items-center gap-3">
+                                                {user.image
+                                                    ? <img src={user.image} alt="" className="h-10 w-10 rounded-full bg-indigo-50 ring-2 ring-white" />
+                                                    : <div className="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 font-bold text-indigo-700">{user.firstName[0]}</div>}
+                                                <span className="font-bold text-slate-900">{user.firstName} {user.lastName}</span>
+                                            </div>
+                                        </td>
+                                        <td className="px-6 py-3.5 text-sm text-slate-600">{user.email}</td>
+                                        <td className="px-6 py-3.5 font-mono text-xs text-slate-600">{user.phone}</td>
+                                        <td className="px-6 py-3.5">
+                                            <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">{user.company?.name || "N/A"}</span>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
 
-                    {filteredUsers.length === 0 && (
-                        <p className="mt-6 text-center text-gray-500">
-                            No users found.
-                        </p>
-                    )}
-
+                    {filteredUsers.length === 0 && <div className="p-6"><EmptyState text="No users found." /></div>}
                 </div>
             )}
         </div>
