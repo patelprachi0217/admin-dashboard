@@ -60,7 +60,7 @@ function Users() {
             {!loading && !error && (
                 <div className="rounded-2xl border border-indigo-100 bg-white shadow-sm overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-[640px] text-left">
+                        <table className="w-full min-w-160 text-left">
                             <thead>
                                 <tr className="bg-indigo-50/70 text-xs font-bold uppercase tracking-wider text-slate-500">
                                     <th className="px-6 py-4">Name</th>

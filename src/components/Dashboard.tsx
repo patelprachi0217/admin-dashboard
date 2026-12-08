@@ -44,14 +44,14 @@ function Dashboard() {
                             className={({ isActive }) =>
                                 `group flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition-all ${isActive
                                     ? "bg-indigo-600 text-white"
-                                    : "text-white/55 hover:bg-white/[0.06] hover:text-white"}`}>
+                                    : "text-white/55 hover:bg-white/6 hover:text-white"}`}>
                             <Icon className="text-lg transition-transform group-hover:scale-110" />
                             {label}
                         </NavLink>
                     ))}
                 </nav>
 
-                <div className="relative mt-auto rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
+                <div className="relative mt-auto rounded-2xl bg-white/6 p-4 ring-1 ring-white/10">
                     <div className="flex items-center gap-3">
                         <div className="grid h-10 w-10 place-items-center rounded-full bg-red-400 text-sm font-extrabold uppercase">
                             {username.slice(0, 1)}
@@ -62,7 +62,7 @@ function Dashboard() {
                         </div>
                     </div>
                     <button onClick={handleLogout}
-                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-white/[0.08] py-2.5 text-sm font-semibold text-white/80 transition hover:bg-red-400 hover:text-white">
+                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-white/8 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-red-400 hover:text-white">
                         <IconLogout /> Log out
                     </button>
                 </div>
