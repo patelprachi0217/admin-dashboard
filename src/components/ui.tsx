@@ -1,11 +1,11 @@
 import type { ReactNode } from "react"
-import { FiGrid as IconGrid, FiBox as IconBox, FiUsers as IconUsers, FiMessageSquare as IconPost, FiSearch as IconSearch, FiLogOut as IconLogout, FiArrowLeft as IconArrowLeft, FiEye as IconEye, FiMenu as IconMenu, FiZap as IconSparkle } from "react-icons/fi"
+import { FiGrid as IconGrid, FiBox as IconBox, FiUsers as IconUsers, FiMessageSquare as IconPost, FiSearch as IconSearch, FiLogOut as IconLogout, FiArrowLeft as IconArrowLeft, FiEye as IconEye, FiMenu as IconMenu } from "react-icons/fi"
 import { FaStar as IconStar, FaHeart as IconHeart } from "react-icons/fa"
 
 // Icons come from react-icons (https://react-icons.github.io/react-icons).
 // To change an icon, swap the name on the left of "as" for any other icon from the same package.
 
-export { IconGrid, IconBox, IconUsers, IconPost, IconSearch, IconLogout, IconArrowLeft, IconEye, IconMenu, IconSparkle, IconStar, IconHeart }
+export { IconGrid, IconBox, IconUsers, IconPost, IconSearch, IconLogout, IconArrowLeft, IconEye, IconMenu, IconStar, IconHeart }
 
 export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
     return (

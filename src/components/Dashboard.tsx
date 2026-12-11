@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { NavLink, useNavigate, Outlet } from "react-router-dom"
-import { IconGrid, IconBox, IconUsers, IconPost, IconLogout, IconMenu, IconSparkle } from "./ui"
+import { IconGrid, IconBox, IconUsers, IconPost, IconLogout, IconMenu } from "./ui"
 
 const links = [
     { to: "/dashboard", label: "Overview", Icon: IconGrid, end: true },
@@ -28,12 +28,9 @@ function Dashboard() {
             {/* Sidebar */}
             <aside className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col overflow-hidden bg-slate-950 p-5 text-white transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
                 <div className="relative mb-10 flex items-center gap-3 px-2 pt-2">
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600">
-                        <IconSparkle className="text-lg" />
-                    </div>
+
                     <div>
-                        <p className="text-base font-extrabold leading-tight">Admin Panel</p>
-                        <p className="text-xs text-white/40">Control center</p>
+                        <p className="text-[22px] font-extrabold leading-tight">Admin Panel</p>
                     </div>
                 </div>
 
